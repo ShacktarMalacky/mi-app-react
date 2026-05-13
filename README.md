@@ -1,90 +1,66 @@
-/proyecto-social
- ├── backend/
- │    ├── src/
- │    │    ├── auth/        
- │    │    ├── payments/    
- │    │    ├── moderation/  
- │    │    ├── marketplace/ 
- │    │    └── index.js     
- │    ├── config/           
- │    │    └── db.js        
- │    └── tests/            
- │
- ├── frontend/
- │    ├── src/
- │    │    ├── components/  
- │    │    ├── pages/       
- │    │    ├── services/    
- │    │    └── App.js       
- │    └── public/
- │
- ├── devops/
- │    ├── Dockerfile
- │    ├── kubernetes.yaml
- │    └── grafana-config/
- │
- ├── docs/
- │    ├── roadmap.md
- │    ├── kpis.md
- │    ├── incidentes.md
- │    └── simulacros.md
- │
- ├── .eslintrc.json         # Linter automático
- ├── .prettierrc            # Formateo automático
- ├── .gitignore             # Ignorar node_modules, build, etc.
- ├── package.json
- └── README.md#!/data/data/com.termux/files/usr/bin/bash
-# mods-unificado.sh
-# Reconstrucción totalitaria + Watchdog automático (seguro)
+# Mi App React
 
-set -e
+> Aplicación React para gestión de mods, "Modo Dios" y monitoreo de status
 
-MODSRC=~/modsrc/cheatcodes
-MINDU_MODS=~/storage/shared/Mindustry/mods
-PKGNAME="CheatCodesMod"
-LOGFILE=~/logs/mods.log
+## 🚀 Características
 
-mkdir -p "$MODSRC" "$MINDU_MODS" ~/logs
+- **Modo Dios**: Control avanzado del sistema
+- **Status Monitoring**: Monitoreo en tiempo real del estado
+- **Integración ModSecurity**: Protección y configuración de Nginx
+- **XML Mods Support**: Soporte para modificaciones basadas en XML
 
-rebuild_mods() {
-    echo "[+] Reconstrucción iniciada..." | tee -a "$LOGFILE"
-    rm -rf "$MODSRC" "$MINDU_MODS/$PKGNAME.zip"
-    mkdir -p "$MODSRC" "$MINDU_MODS"
-    chmod -R 755 "$MODSRC" "$MINDU_MODS"
+## 📋 Requisitos
 
-    cat > "$MODSRC/mod.json" <<EOF
-{
-  "name": "$PKGNAME",
-  "displayName": "Cheat Codes Mod",
-  "author": "4ĞøøşêĐǳķê",
-  "description": "Reconstrucción totalitaria para máxima estabilidad",
-  "version": "1.0.0"
-}
-EOF
+- Node.js (v14+)
+- npm o yarn
+- React 18+
 
-    command -v java >/dev/null 2>&1 || pkg install -y openjdk-17
-    command -v node >/dev/null 2>&1 || pkg install -y nodejs
+## 🛠️ Instalación
 
-    if ls "$MODSRC"/*.java >/dev/null 2>&1; then
-        javac "$MODSRC"/*.java -d "$MODSRC/bin"
-    fi
+```bash
+# Clonar el repositorio
+git clone https://github.com/ShacktarMalacky/mi-app-react.git
+cd mi-app-react
 
-    cd "$MODSRC"
-    zip -r "$PKGNAME.zip" ./*
-    mv "$PKGNAME.zip" "$MINDU_MODS/"
+# Instalar dependencias
+npm install
 
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - Reconstrucción completada." | tee -a "$LOGFILE"
-}
+# Iniciar en desarrollo
+npm start
+```
 
-# Primera ejecución
-rebuild_mods
+## 📁 Estructura del Proyecto
 
-# Watchdog en segundo plano
-(
-    echo "[+] Watchdog iniciado. Log en $LOGFILE"
-    while true; do
-        inotifywait -q -e create,modify,delete "$MODSRC" >/dev/null 2>&1
-        echo "$(date '+%Y-%m-%d %H:%M:%S') - Cambio detectado, reconstruyendo..." >> "$LOGFILE"
-        rebuild_mods
-    done
-) &https://api.socialpremium.comcom.socialpremium.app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
+```
+/mi-app-react
+├── src/
+│   ├── components/     # Componentes reutilizables
+│   ├── pages/          # Páginas principales
+│   ├── services/       # Servicios y APIs
+│   └── App.js          # Componente principal
+├── public/             # Archivos estáticos
+├── package.json        # Dependencias
+└── README.md           # Este archivo
+```
+
+## 🔧 Scripts Disponibles
+
+```bash
+npm start       # Inicia la app en desarrollo
+npm run build   # Compila para producción
+npm test        # Ejecuta tests
+npm run eject   # Expone configuración (no reversible)
+```
+
+## 📝 Licencia
+
+Este proyecto está bajo la licencia **MIT**. Consulta el archivo LICENSE para más detalles.
+
+## 👤 Autor
+
+**ShacktarMalacky**
+- GitHub: [@ShacktarMalacky](https://github.com/ShacktarMalacky)
+
+---
+
+**¿Necesitas ayuda?** Abre un [issue](https://github.com/ShacktarMalacky/mi-app-react/issues) en GitHub.
