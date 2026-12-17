@@ -1,151 +1,41 @@
-# 🚀 Mi App React
+# Mi App React
 
-> Aplicación React para gestión de mods, "Modo Dios" y monitoreo de status
+Aplicación frontend experimental construida con React 18, Vite y JavaScript. La interfaz actual es pequeña; el paquete no incluye backend, autenticación, pagos, moderación, marketplace, contenedores, Kubernetes ni dashboards de Grafana. El README anterior enumeraba sistemas y carpetas que no existen en este repositorio; esta guía describe el contenido real.
 
-## 🎯 Descripción General
+## Requisitos
 
-Plataforma completa con:
-- **Backend**: Autenticación, pagos, moderación y marketplace
-- **Frontend**: Interfaz React moderna y responsive
-- **DevOps**: Docker, Kubernetes y monitoreo con Grafana
-- **Documentación**: Roadmap, KPIs e incidentes
+- Node.js 18 o posterior.
+- npm.
 
-## 🚀 Características
+## Desarrollo
 
-- ✅ **Modo Dios**: Control avanzado del sistema
-- ✅ **Status Monitoring**: Monitoreo en tiempo real del estado
-- ✅ **Integración ModSecurity**: Protección y configuración de Nginx
-- ✅ **XML Mods Support**: Soporte para modificaciones basadas en XML
-- ✅ **Sistema de Pagos**: Integración completa
-- ✅ **Autenticación**: Sistema seguro de usuarios
-- ✅ **Marketplace**: Plataforma de compra/venta
-
-## 📋 Requisitos
-
-- Node.js (v14+)
-- npm o yarn
-- React 18+
-- Docker (opcional)
-- Kubernetes (opcional)
-
-## 🛠️ Instalación
-
-```bash
-# Clonar el repositorio
-git clone https://github.com/ShacktarMalacky/mi-app-react.git
-cd mi-app-react
-
-# Instalar dependencias
-npm install
-
-# Iniciar en desarrollo
-npm start
+```sh
+npm ci
+npm run dev
 ```
 
-## 📁 Estructura del Proyecto
+Vite muestra la dirección local en la terminal. Para generar el bundle y revisarlo localmente:
 
-```
-/proyecto-social
-├── backend/
-│   ├── src/
-│   │   ├── auth/        # Autenticación
-│   │   ├── payments/    # Sistema de pagos
-│   │   ├── moderation/  # Moderación
-│   │   ├── marketplace/ # Marketplace
-│   │   └── index.js
-│   ├── config/
-│   │   └── db.js
-│   └── tests/
-├── frontend/
-│   ├── src/
-│   │   ├── components/  # Componentes reutilizables
-│   │   ├── pages/       # Páginas principales
-│   │   ├── services/    # Servicios y APIs
-│   │   └── App.js
-│   └── public/
-├── devops/
-│   ├── Dockerfile       # Contenedor Docker
-│   ├── kubernetes.yaml  # Configuración K8s
-│   └── grafana-config/  # Monitoreo
-├── docs/
-│   ├── roadmap.md      # Hoja de ruta
-│   ├── kpis.md         # Indicadores clave
-│   ├── incidentes.md   # Registro de incidentes
-│   └── simulacros.md   # Simulacros
-├── .eslintrc.json      # Linter
-├── .prettierrc          # Formateador
-├── .gitignore
-├── package.json
-└── README.md
+```sh
+npm run build
+npm run preview
 ```
 
-## 🔧 Scripts Disponibles
+El paquete define `dev`, `build` y `preview`; no define `start`, `test`, `lint`, `format` ni scripts de contenedor. La CI verifica actualmente el build de Vite.
 
-```bash
-npm start           # Inicia la app en desarrollo
-npm run build       # Compila para producción
-npm test            # Ejecuta tests
-npm run lint        # Valida código con ESLint
-npm run format      # Formatea código con Prettier
-```
+## Estructura real
 
-## 🐳 Docker
+- `src/App.jsx` y `src/main.jsx`: punto de entrada React.
+- `index.html`: documento que carga Vite.
+- `game.js`, `style.css` y `scripts/mods-unificado.sh`: utilidades/experimentos independientes de la aplicación React.
+- `style-native-sample.js.txt`: archivo de ejemplo, no integrado por Vite.
 
-```bash
-# Construir imagen
-docker build -t mi-app-react .
+El script Android de `scripts/mods-unificado.sh` requiere Termux, Java/Javac, `zip`, `inotifywait` y carpetas de mods locales. Está separado de la app web y debe revisarse antes de ejecutarlo. Aunque su comentario menciona `--config`, el script actual no procesa el contenido del archivo de configuración; las rutas se toman de variables de entorno y valores por defecto.
 
-# Ejecutar contenedor
-docker run -p 3000:3000 mi-app-react
-```
+## Seguridad y alcance
 
-## ☸️ Kubernetes
+No hay backend de usuarios ni procesamiento de pagos en el código incluido. No añadas claves privadas a archivos `VITE_*`: cualquier valor usado por el bundle del navegador puede ser público. El mod builder escribe archivos en ubicaciones configurables bajo el entorno local; confirma `MODSRC`, `MINDU_MODS` y `PKGNAME` antes de iniciarlo.
 
-```bash
-# Desplegar
-kubectl apply -f devops/kubernetes.yaml
+## Contribuir
 
-# Ver estado
-kubectl get pods
-```
-
-## 📊 Monitoreo
-
-Grafana disponible en `http://localhost:3000` (después de configurar)
-
-```bash
-# Ver configuración
-cat devops/grafana-config/
-```
-
-## 🤝 Contribuir
-
-Las contribuciones son bienvenidas. Por favor:
-
-1. Fork el repositorio
-2. Crea una rama (`git checkout -b feature/AmazingFeature`)
-3. Commit cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📝 Licencia
-
-Este proyecto está bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
-
-## 👤 Autor
-
-**ShacktarMalacky**
-- GitHub: [@ShacktarMalacky](https://github.com/ShacktarMalacky)
-- Email: eo810666@gmail.com
-
-## 📞 Soporte
-
-¿Necesitas ayuda? 
-- 🐛 [Reporta un bug](https://github.com/ShacktarMalacky/mi-app-react/issues/new?template=bug_report.md)
-- 💡 [Solicita una feature](https://github.com/ShacktarMalacky/mi-app-react/issues/new?template=feature_request.md)
-- 💬 [Discusión](https://github.com/ShacktarMalacky/mi-app-react/discussions)
-
----
-
-**Última actualización**: 2026-05-13  
-**Estado**: ✅ Activo y en desarrollo
+Haz los cambios en una rama y valida `npm ci` y `npm run build` antes de abrir un pull request.
